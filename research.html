@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research | Lei Yu</title>
+<meta name="description" content="Lei Yu’s research in information theory, probability, high-dimensional geometry, and discrete mathematics.">
+<!-- The site's live stylesheet takes precedence over the offline copy. -->
+<style>
+@layer offline {
+/* Default css file for jemdoc. */
+
+table#tlayout {
+    border: none;
+    border-collapse: separate;
+    background: white;
+}
+
+body {
+	background: white;
+	font-family: Georgia, serif;
+	padding-bottom: 8px;
+	margin: 0;
+}
+
+#layout-menu {
+	background: #f6f6f6;
+	border: 1px solid #dddddd;
+	padding-top: 0.5em;
+	padding-left: 8px;
+	padding-right: 8px;
+	font-size: 1.0em;
+	width: auto;
+	white-space: nowrap;
+    text-align: left;
+    vertical-align: top;
+}
+
+#layout-menu td {
+	background: #f4f4f4;
+    vertical-align: top;
+}
+
+#layout-content {
+	padding-top: 0.0em;
+	padding-left: 1.0em;
+	padding-right: 1.0em;
+    border: none;
+    background: white;
+    text-align: left;
+    vertical-align: top;
+}
+
+#layout-menu a {
+	line-height: 1.5em;
+	margin-left: 0.5em;
+}
+
+tt {
+    background: #ffffdd;
+}
+
+pre, tt {
+	font-size: 90%;
+	font-family: monaco, monospace;
+}
+
+a, a > tt {
+	color: #224b8d;
+	text-decoration: none;
+}
+
+a:hover {
+	border-bottom: 1px gray dotted;
+}
+
+#layout-menu a.current:link, #layout-menu a.current:visited {
+	color: #022b6d;
+	border-bottom: 1px gray solid;
+}
+#layout-menu a:link, #layout-menu a:visited, #layout-menu a:hover {
+	color: #527bbd;
+	text-decoration: none;
+}
+#layout-menu a:hover {
+	text-decoration: none;
+}
+
+#profileviews {
+	border: none;
+}
+
+div.menu-category {
+	border-bottom: 1px solid gray;
+	margin-top: 0.8em;
+	padding-top: 0.2em;
+	padding-bottom: 0.1em;
+	font-weight: bold;
+}
+
+div.menu-item {
+	padding-left: 16px;
+	text-indent: -16px;
+}
+
+div#toptitle {
+	padding-bottom: 0.2em;
+	margin-bottom: 1.5em;
+	border-bottom: 3px double gray;
+}
+
+/* Reduce space if we begin the page with a title. */
+div#toptitle + h2, div#toptitle + h3 {
+	margin-top: -0.7em;
+}
+
+div#subtitle {
+	margin-top: 0.0em;
+	margin-bottom: 0.0em;
+	padding-top: 0em;
+	padding-bottom: 0.1em;
+}
+
+em {
+	font-style: italic;
+}
+
+strong {
+	font-weight: bold;
+}
+
+
+h1, h2, h3 {
+	color: #527bbd;
+	margin-top: 0.7em;
+	margin-bottom: 0.3em;
+	padding-bottom: 0.2em;
+	line-height: 1.0;
+	padding-top: 0.5em;
+	border-bottom: 1px solid #aaaaaa;
+}
+
+h1 {
+	font-size: 165%;
+}
+
+h2 {
+	padding-top: 0.8em;
+	font-size: 125%;
+}
+
+h2 + h3 {
+    padding-top: 0.2em;
+}
+
+h3 {
+	font-size: 110%;
+	border-bottom: none;
+}
+
+p {
+	margin-top: 0.0em;
+	margin-bottom: 0.8em;
+	padding: 0;
+	line-height: 1.3;
+}
+
+pre {
+	padding: 0;
+	margin: 0;
+}
+
+div#footer {
+	font-size: small;
+	border-top: 1px solid #c0c0c0;
+	padding-top: 0.1em;
+	margin-top: 4.0em;
+	color: #c0c0c0;
+}
+
+div#footer a {
+	color: #80a0b0;
+}
+
+div#footer-text {
+	float: left;
+	padding-bottom: 8px;
+}
+
+ul, ol, dl {
+	margin-top: 0.2em;
+	padding-top: 0;
+	margin-bottom: 0.8em;
+}
+
+dt {
+	margin-top: 0.5em;
+	margin-bottom: 0;
+}
+
+dl {
+	margin-left: 20px;
+}
+
+dd {
+	color: #222222;
+}
+
+dd > *:first-child {
+	margin-top: 0;
+}
+
+ul {
+	list-style-position: outside;
+	list-style-type: square;
+}
+
+p + ul, p + ol {
+	margin-top: -0.5em;
+}
+
+li ul, li ol {
+	margin-top: -0.3em;
+}
+
+ol {
+	list-style-position: outside;
+	list-style-type: decimal;
+}
+
+li p, dd p {
+	margin-bottom: 0.3em;
+}
+
+
+ol ol {
+	list-style-type: lower-alpha;
+}
+
+ol ol ol {
+	list-style-type: lower-roman;
+}
+
+p + div.codeblock {
+	margin-top: -0.6em;
+}
+
+div.codeblock, div.infoblock {
+	margin-right: 0%;
+	margin-top: 1.2em;
+	margin-bottom: 1.3em;
+}
+
+div.blocktitle {
+	font-weight: bold;
+	color: #cd7b62;
+	margin-top: 1.2em;
+	margin-bottom: 0.1em;
+}
+
+div.blockcontent {
+	border: 1px solid silver;
+	padding: 0.3em 0.5em;
+}
+
+div.infoblock > div.blockcontent {
+	background: #ffffee;
+}
+
+div.blockcontent p + ul, div.blockcontent p + ol {
+	margin-top: 0.4em;
+}
+
+div.infoblock p {
+	margin-bottom: 0em;
+}
+
+div.infoblock li p, div.infoblock dd p {
+	margin-bottom: 0.5em;
+}
+
+div.infoblock p + p {
+	margin-top: 0.8em;
+}
+
+div.codeblock > div.blockcontent {
+	background: #f6f6f6;
+}
+
+span.pycommand {
+	color: #000070;
+}
+
+span.statement {
+	color: #008800;
+}
+span.builtin {
+	color: #000088;
+}
+span.special {
+	color: #990000;
+}
+span.operator {
+	color: #880000;
+}
+span.error {
+	color: #aa0000;
+}
+span.comment, span.comment > *, span.string, span.string > * {
+	color: #606060;
+}
+
+@media print {
+	#layout-menu { display: none; }
+}
+
+#fwtitle {
+	margin: 2px;
+}
+
+#fwtitle #toptitle {
+	padding-left: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+#layout-content h1:first-child, #layout-content h2:first-child, #layout-content h3:first-child {
+	margin-top: -0.7em;
+}
+
+div#toptitle h1, #layout-content div#toptitle h1 {
+	margin-bottom: 0.0em;
+	padding-bottom: 0.1em;
+	padding-top: 0;
+	margin-top: 0.5em;
+	border-bottom: none;
+}
+
+img.eq {
+	padding: 0;
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	margin: 0;
+}
+
+img.eqwl {
+	padding-left: 2em;
+	padding-top: 0.6em;
+	padding-bottom: 0.2em;
+	margin: 0;
+}
+
+table {
+    border: 2px solid black;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 2px;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    text-align: center;
+    border: 1px solid gray;
+}
+
+table + table {
+    margin-top: 1em;
+}
+
+tr.heading {
+    font-weight: bold;
+    border-bottom: 2px solid black;
+}
+
+img {
+    border: none;
+}
+
+table.imgtable, table.imgtable td {
+    border: none;
+    text-align: left;
+}
+
+}
+</style>
+<link rel="stylesheet" href="jemdoc.css" type="text/css">
+<link rel="shortcut icon" href="favicon.ico">
+<style>
+#research figure { margin:1.1em auto; max-width:39em; text-align:center }
+#research svg { display:block; width:100%; max-width:29em; height:auto; margin:0 auto .5em }
+#isoperimetry svg { max-width:35em }
+#research figcaption { font-size:95%; line-height:1.35 }
+#research .math { font-style:italic; text-align:center; margin:.7em auto; line-height:1.5 }
+#research summary { cursor:pointer; color:#224b8d; width:fit-content; margin:.65em 0 }
+#research summary:hover { text-decoration:underline }
+#research .formula table { margin:1em auto }
+#research .formula th { padding:.3em .65em }
+#research .question { font-style:italic; margin-top:.7em }
+#research section > h2 { margin-top:.7em; line-height:1.15 }
+#research li { line-height:1.4; margin-bottom:.28em }
+#research .contents li { margin:0 }
+#research section { scroll-margin-top:1em }
+@media screen and (max-width:620px) {
+  table#tlayout, #tlayout > tbody, #tlayout > tbody > tr, #layout-content, #layout-menu { display:block }
+  #layout-menu { white-space:normal; padding:.4em .75em }
+  #layout-menu .menu-category { margin-top:0 }
+  #layout-menu .menu-item { display:inline-block; text-indent:0; padding:0; margin-right:.5em }
+  #layout-menu .menu-item a { margin-left:0 }
+  #layout-content { padding:0 .8em; overflow-wrap:anywhere }
+  #research ul { padding-left:1.25em }
+}
+@media print { #research figure, #research li { break-inside:avoid } }
+</style></head>
+<body id="top">
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+  <div class="menu-category">Lei Yu</div>
+  <div class="menu-item"><a href="index.html">Home</a></div>
+  <div class="menu-item"><a href="research.html" class="current" aria-current="page">Research</a></div>
+  <div class="menu-item"><a href="publications.html">Publications</a></div>
+  <div class="menu-item"><a href="group.html">Group</a></div>
+  <div class="menu-item"><a href="teaching.html">Teaching</a></div>
+</td>
+<td id="layout-content">
+<main id="research">
+<div id="toptitle"><h1>Research</h1></div>
+<p>My research connects information theory, probability, and high-dimensional geometry. I study how the structure of a set or a distribution determines what survives noise, what can be compressed, and what can be simulated.</p>
+<nav aria-label="Research topics"><ul class="contents">
+<li><a href="#isoperimetry">High-dimensional isoperimetry</a></li>
+<li><a href="#boolean">Boolean functions and noise stability</a></li>
+<li><a href="#entropy">Entropy and functional inequalities</a></li>
+<li><a href="#combinatorics">Extremal combinatorics and coding</a></li>
+<li><a href="#common">Common information and simulation</a></li>
+<li><a href="#networks">Network information theory and secrecy</a></li>
+<li><a href="#perception">Rate, distortion, and perception</a></li>
+<li><a href="#books">Monographs</a></li>
+</ul></nav>
+<section id="isoperimetry"><h2>High-dimensional isoperimetry</h2>
+<p class="question">How small can the boundary of a set be if we fix its volume but allow the dimension to grow?</p><p>In the unit cube, a slab has relative perimeter one at every interior volume. Near half volume it is optimal. At small volumes, a different construction emerges from the central limit theorem applied to sums of first Neumann eigenfunctions. I call the resulting threshold sets <em>Poincaré half-spaces</em>.</p><p>I conjecture that the infimum of the cube profiles over all dimensions equals the lower envelope of seven functions.</p>
+<div class="math">I<sub>∞</sub>(a) = min { G(a), B₁(v), …, B₆(v) }</div>
+<details class="formula"><summary>Branch formulas and transition volumes</summary>
+<p>Write <i>v</i> = min(<i>a</i>, 1 − <i>a</i>). The Gaussian branch is <i>G(a)</i> = πφ(Φ<sup>−1</sup>(<i>a</i>)), where φ and Φ are the standard normal density and distribution function.</p>
+<p>For <i>k</i> = 1, …, 6, the corner-ball cylinders give</p>
+<div class="math">B<sub>k</sub>(v) = (k/2) ω<sub>k</sub><sup>1/k</sup> v<sup>1−1/k</sup>,</div>
+<p>where ω<sub>k</sub> is the volume of the Euclidean unit ball in dimension <i>k</i>. The case <i>k</i> = 1 gives the slab.</p>
+<table><thead><tr><th>Transition</th><th>Volume (approx.)</th></tr></thead><tbody><tr><td>G → B₆</td><td>0.015890647</td></tr><tr><td>B₆ → B₅</td><td>0.024314292</td></tr><tr><td>B₅ → B₄</td><td>0.043949566</td></tr><tr><td>B₄ → B₃</td><td>0.081148472</td></tr><tr><td>B₃ → B₂</td><td>0.155140378</td></tr><tr><td>B₂ → B₁</td><td>0.318309886</td></tr></tbody></table></details>
+<figure>
+<svg role="img" aria-label="Conjectured cube profile and active branches on a logarithmic volume scale" viewBox="0 0 500 356" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow356" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#183655" d="M0 0L8 4L0 8Z"/></marker></defs><path d="M45 196L472 196" stroke="#b4c5d0" stroke-width="1" fill="none" /><text x="34" y="201" text-anchor="end" fill="#183655" font-size="15" font-family="Arial,sans-serif" font-style="normal">0</text><path d="M45 117L472 117" stroke="#b4c5d0" stroke-width="1" fill="none" /><text x="34" y="122" text-anchor="end" fill="#183655" font-size="15" font-family="Arial,sans-serif" font-style="normal">0.5</text><path d="M45 38L472 38" stroke="#b4c5d0" stroke-width="1" fill="none" /><text x="34" y="43" text-anchor="end" fill="#183655" font-size="15" font-family="Arial,sans-serif" font-style="normal">1</text><path d="M45.0 39L45.0 196" stroke="#b4c5d0" stroke-width="0.7" fill="none" /><text x="45.0" y="218" text-anchor="middle" fill="#183655" font-size="15" font-family="Arial,sans-serif" font-style="normal">0</text><path d="M151.75 39L151.75 196" stroke="#b4c5d0" stroke-width="0.7" fill="none" /><text x="151.75" y="218" text-anchor="middle" fill="#183655" font-size="15" font-family="Arial,sans-serif" font-style="normal">0.25</text><path d="M258.5 39L258.5 196" stroke="#b4c5d0" stroke-width="0.7" fill="none" /><text x="258.5" y="218" text-anchor="middle" fill="#183655" font-size="15" font-family="Arial,sans-serif" font-style="normal">0.5</text><path d="M365.25 39L365.25 196" stroke="#b4c5d0" stroke-width="0.7" fill="none" /><text x="365.25" y="218" text-anchor="middle" fill="#183655" font-size="15" font-family="Arial,sans-serif" font-style="normal">0.75</text><path d="M472.0 39L472.0 196" stroke="#b4c5d0" stroke-width="0.7" fill="none" /><text x="472.0" y="218" text-anchor="middle" fill="#183655" font-size="15" font-family="Arial,sans-serif" font-style="normal">1</text><text x="45" y="23" text-anchor="start" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">Relative perimeter</text><text x="418" y="22" text-anchor="middle" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">Volume a</text><path d="M45.00 196.00L45.11 195.51L45.23 195.07L45.34 194.65L45.45 194.24L45.57 193.84L45.68 193.45L45.79 193.06L45.90 192.68L46.02 192.31L46.13 191.94L46.24 191.58L46.36 191.22L46.47 190.86L46.58 190.51L46.70 190.16L46.81 189.81L46.92 189.46L47.04 189.12L47.15 188.78L47.26 188.44L47.37 188.11L47.49 187.78L47.60 187.45L47.71 187.12L47.83 186.79L47.94 186.47L48.05 186.14L48.17 185.82L48.28 185.50L48.39 185.19L48.51 184.87L48.62 184.55L48.73 184.24L48.85 183.93L48.96 183.62L49.07 183.31L49.18 183.00L49.30 182.70L49.41 182.39L49.52 182.09L49.64 181.79L49.75 181.48L49.86 181.18L49.98 180.89L50.09 180.59L50.20 180.29L50.32 180.00L50.43 179.70L50.54 179.41L50.65 179.12L50.77 178.83L50.88 178.54L50.99 178.25L51.11 177.96L51.22 177.67L51.33 177.38L51.45 177.10L51.56 176.81L51.67 176.53L51.79 176.25" stroke="#c66329" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M472.00 196.00L471.89 195.51L471.77 195.07L471.66 194.65L471.55 194.24L471.43 193.84L471.32 193.45L471.21 193.06L471.10 192.68L470.98 192.31L470.87 191.94L470.76 191.58L470.64 191.22L470.53 190.86L470.42 190.51L470.30 190.16L470.19 189.81L470.08 189.46L469.96 189.12L469.85 188.78L469.74 188.44L469.63 188.11L469.51 187.78L469.40 187.45L469.29 187.12L469.17 186.79L469.06 186.47L468.95 186.14L468.83 185.82L468.72 185.50L468.61 185.19L468.49 184.87L468.38 184.55L468.27 184.24L468.15 183.93L468.04 183.62L467.93 183.31L467.82 183.00L467.70 182.70L467.59 182.39L467.48 182.09L467.36 181.79L467.25 181.48L467.14 181.18L467.02 180.89L466.91 180.59L466.80 180.29L466.68 180.00L466.57 179.70L466.46 179.41L466.35 179.12L466.23 178.83L466.12 178.54L466.01 178.25L465.89 177.96L465.78 177.67L465.67 177.38L465.55 177.10L465.44 176.81L465.33 176.53L465.21 176.25" stroke="#c66329" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M51.79 176.25L51.85 176.10L51.91 175.96L51.97 175.81L52.03 175.67L52.09 175.52L52.14 175.38L52.20 175.24L52.26 175.09L52.32 174.95L52.38 174.80L52.44 174.66L52.50 174.52L52.56 174.37L52.62 174.23L52.68 174.09L52.74 173.95L52.80 173.80L52.86 173.66L52.92 173.52L52.98 173.38L53.04 173.24L53.10 173.10L53.16 172.96L53.22 172.81L53.28 172.67L53.34 172.53L53.40 172.39L53.46 172.25L53.52 172.11L53.58 171.97L53.64 171.83L53.70 171.69L53.76 171.55L53.82 171.41L53.88 171.28L53.94 171.14L54.00 171.00L54.06 170.86L54.12 170.72L54.18 170.58L54.24 170.44L54.30 170.31L54.36 170.17L54.42 170.03L54.48 169.89L54.54 169.76L54.60 169.62L54.66 169.48L54.72 169.34L54.78 169.21L54.84 169.07L54.90 168.93L54.96 168.80L55.02 168.66L55.08 168.52L55.14 168.39L55.20 168.25L55.26 168.12L55.32 167.98L55.38 167.85" stroke="#9a4669" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M465.21 176.25L465.15 176.10L465.09 175.96L465.03 175.81L464.97 175.67L464.91 175.52L464.86 175.38L464.80 175.24L464.74 175.09L464.68 174.95L464.62 174.80L464.56 174.66L464.50 174.52L464.44 174.37L464.38 174.23L464.32 174.09L464.26 173.95L464.20 173.80L464.14 173.66L464.08 173.52L464.02 173.38L463.96 173.24L463.90 173.10L463.84 172.96L463.78 172.81L463.72 172.67L463.66 172.53L463.60 172.39L463.54 172.25L463.48 172.11L463.42 171.97L463.36 171.83L463.30 171.69L463.24 171.55L463.18 171.41L463.12 171.28L463.06 171.14L463.00 171.00L462.94 170.86L462.88 170.72L462.82 170.58L462.76 170.44L462.70 170.31L462.64 170.17L462.58 170.03L462.52 169.89L462.46 169.76L462.40 169.62L462.34 169.48L462.28 169.34L462.22 169.21L462.16 169.07L462.10 168.93L462.04 168.80L461.98 168.66L461.92 168.52L461.86 168.39L461.80 168.25L461.74 168.12L461.68 167.98L461.62 167.85" stroke="#9a4669" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M55.38 167.85L55.52 167.54L55.66 167.24L55.80 166.94L55.94 166.64L56.08 166.34L56.22 166.04L56.36 165.74L56.50 165.45L56.64 165.15L56.78 164.85L56.92 164.56L57.06 164.26L57.20 163.97L57.34 163.68L57.48 163.38L57.62 163.09L57.76 162.80L57.90 162.51L58.04 162.22L58.18 161.93L58.32 161.64L58.46 161.35L58.60 161.07L58.74 160.78L58.88 160.49L59.02 160.21L59.16 159.92L59.29 159.64L59.43 159.35L59.57 159.07L59.71 158.79L59.85 158.50L59.99 158.22L60.13 157.94L60.27 157.66L60.41 157.38L60.55 157.10L60.69 156.82L60.83 156.54L60.97 156.26L61.11 155.99L61.25 155.71L61.39 155.43L61.53 155.15L61.67 154.88L61.81 154.60L61.95 154.33L62.09 154.05L62.23 153.78L62.37 153.51L62.51 153.23L62.65 152.96L62.79 152.69L62.93 152.41L63.07 152.14L63.21 151.87L63.35 151.60L63.49 151.33L63.63 151.06L63.77 150.79" stroke="#694e99" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M461.62 167.85L461.48 167.54L461.34 167.24L461.20 166.94L461.06 166.64L460.92 166.34L460.78 166.04L460.64 165.74L460.50 165.45L460.36 165.15L460.22 164.85L460.08 164.56L459.94 164.26L459.80 163.97L459.66 163.68L459.52 163.38L459.38 163.09L459.24 162.80L459.10 162.51L458.96 162.22L458.82 161.93L458.68 161.64L458.54 161.35L458.40 161.07L458.26 160.78L458.12 160.49L457.98 160.21L457.84 159.92L457.71 159.64L457.57 159.35L457.43 159.07L457.29 158.79L457.15 158.50L457.01 158.22L456.87 157.94L456.73 157.66L456.59 157.38L456.45 157.10L456.31 156.82L456.17 156.54L456.03 156.26L455.89 155.99L455.75 155.71L455.61 155.43L455.47 155.15L455.33 154.88L455.19 154.60L455.05 154.33L454.91 154.05L454.77 153.78L454.63 153.51L454.49 153.23L454.35 152.96L454.21 152.69L454.07 152.41L453.93 152.14L453.79 151.87L453.65 151.60L453.51 151.33L453.37 151.06L453.23 150.79" stroke="#694e99" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M63.77 150.79L64.03 150.31L64.30 149.84L64.56 149.36L64.83 148.89L65.09 148.42L65.35 147.95L65.62 147.48L65.88 147.02L66.15 146.55L66.41 146.09L66.68 145.63L66.94 145.17L67.21 144.71L67.47 144.25L67.74 143.79L68.00 143.34L68.27 142.88L68.53 142.43L68.80 141.98L69.06 141.53L69.33 141.08L69.59 140.63L69.86 140.19L70.12 139.74L70.38 139.30L70.65 138.85L70.91 138.41L71.18 137.97L71.44 137.53L71.71 137.09L71.97 136.66L72.24 136.22L72.50 135.78L72.77 135.35L73.03 134.92L73.30 134.48L73.56 134.05L73.83 133.62L74.09 133.19L74.36 132.77L74.62 132.34L74.89 131.91L75.15 131.49L75.41 131.06L75.68 130.64L75.94 130.22L76.21 129.79L76.47 129.37L76.74 128.95L77.00 128.54L77.27 128.12L77.53 127.70L77.80 127.28L78.06 126.87L78.33 126.45L78.59 126.04L78.86 125.63L79.12 125.21L79.39 124.80L79.65 124.39" stroke="#345eac" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M453.23 150.79L452.97 150.31L452.70 149.84L452.44 149.36L452.17 148.89L451.91 148.42L451.65 147.95L451.38 147.48L451.12 147.02L450.85 146.55L450.59 146.09L450.32 145.63L450.06 145.17L449.79 144.71L449.53 144.25L449.26 143.79L449.00 143.34L448.73 142.88L448.47 142.43L448.20 141.98L447.94 141.53L447.67 141.08L447.41 140.63L447.14 140.19L446.88 139.74L446.62 139.30L446.35 138.85L446.09 138.41L445.82 137.97L445.56 137.53L445.29 137.09L445.03 136.66L444.76 136.22L444.50 135.78L444.23 135.35L443.97 134.92L443.70 134.48L443.44 134.05L443.17 133.62L442.91 133.19L442.64 132.77L442.38 132.34L442.11 131.91L441.85 131.49L441.59 131.06L441.32 130.64L441.06 130.22L440.79 129.79L440.53 129.37L440.26 128.95L440.00 128.54L439.73 128.12L439.47 127.70L439.20 127.28L438.94 126.87L438.67 126.45L438.41 126.04L438.14 125.63L437.88 125.21L437.61 124.80L437.35 124.39" stroke="#345eac" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M79.65 124.39L80.18 123.67L80.70 122.95L81.23 122.23L81.76 121.52L82.28 120.81L82.81 120.10L83.34 119.40L83.86 118.70L84.39 118.00L84.92 117.31L85.44 116.62L85.97 115.93L86.50 115.25L87.02 114.56L87.55 113.89L88.08 113.21L88.60 112.54L89.13 111.87L89.66 111.20L90.18 110.53L90.71 109.87L91.24 109.21L91.76 108.55L92.29 107.90L92.81 107.24L93.34 106.59L93.87 105.94L94.39 105.30L94.92 104.66L95.45 104.01L95.97 103.38L96.50 102.74L97.03 102.10L97.55 101.47L98.08 100.84L98.61 100.21L99.13 99.59L99.66 98.96L100.19 98.34L100.71 97.72L101.24 97.10L101.77 96.49L102.29 95.87L102.82 95.26L103.35 94.65L103.87 94.04L104.40 93.43L104.93 92.83L105.45 92.22L105.98 91.62L106.51 91.02L107.03 90.42L107.56 89.83L108.09 89.23L108.61 88.64L109.14 88.05L109.67 87.46L110.19 86.87L110.72 86.28L111.24 85.70" stroke="#00758a" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M437.35 124.39L436.82 123.67L436.30 122.95L435.77 122.23L435.24 121.52L434.72 120.81L434.19 120.10L433.66 119.40L433.14 118.70L432.61 118.00L432.08 117.31L431.56 116.62L431.03 115.93L430.50 115.25L429.98 114.56L429.45 113.89L428.92 113.21L428.40 112.54L427.87 111.87L427.34 111.20L426.82 110.53L426.29 109.87L425.76 109.21L425.24 108.55L424.71 107.90L424.19 107.24L423.66 106.59L423.13 105.94L422.61 105.30L422.08 104.66L421.55 104.01L421.03 103.38L420.50 102.74L419.97 102.10L419.45 101.47L418.92 100.84L418.39 100.21L417.87 99.59L417.34 98.96L416.81 98.34L416.29 97.72L415.76 97.10L415.23 96.49L414.71 95.87L414.18 95.26L413.65 94.65L413.13 94.04L412.60 93.43L412.07 92.83L411.55 92.22L411.02 91.62L410.49 91.02L409.97 90.42L409.44 89.83L408.91 89.23L408.39 88.64L407.86 88.05L407.33 87.46L406.81 86.87L406.28 86.28L405.76 85.70" stroke="#00758a" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M111.24 85.70L112.41 84.73L113.57 83.78L114.73 82.83L115.89 81.89L117.05 80.96L118.21 80.04L119.37 79.12L120.53 78.21L121.70 77.31L122.86 76.42L124.02 75.53L125.18 74.65L126.34 73.77L127.50 72.90L128.66 72.04L129.82 71.18L130.99 70.33L132.15 69.48L133.31 68.64L134.47 67.81L135.63 66.98L136.79 66.16L137.95 65.34L139.11 64.52L140.28 63.72L141.44 62.91L142.60 62.11L143.76 61.32L144.92 60.53L146.08 59.74L147.24 58.96L148.40 58.19L149.57 57.42L150.73 56.65L151.89 55.89L153.05 55.13L154.21 54.37L155.37 53.62L156.53 52.87L157.69 52.13L158.86 51.39L160.02 50.66L161.18 49.92L162.34 49.20L163.50 48.47L164.66 47.75L165.82 47.03L166.98 46.32L168.14 45.61L169.31 44.90L170.47 44.20L171.63 43.50L172.79 42.80L173.95 42.10L175.11 41.41L176.27 40.72L177.43 40.04L178.60 39.36L179.76 38.68L180.92 38.00" stroke="#218066" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M405.76 85.70L404.59 84.73L403.43 83.78L402.27 82.83L401.11 81.89L399.95 80.96L398.79 80.04L397.63 79.12L396.47 78.21L395.30 77.31L394.14 76.42L392.98 75.53L391.82 74.65L390.66 73.77L389.50 72.90L388.34 72.04L387.18 71.18L386.01 70.33L384.85 69.48L383.69 68.64L382.53 67.81L381.37 66.98L380.21 66.16L379.05 65.34L377.89 64.52L376.72 63.72L375.56 62.91L374.40 62.11L373.24 61.32L372.08 60.53L370.92 59.74L369.76 58.96L368.60 58.19L367.43 57.42L366.27 56.65L365.11 55.89L363.95 55.13L362.79 54.37L361.63 53.62L360.47 52.87L359.31 52.13L358.14 51.39L356.98 50.66L355.82 49.92L354.66 49.20L353.50 48.47L352.34 47.75L351.18 47.03L350.02 46.32L348.86 45.61L347.69 44.90L346.53 44.20L345.37 43.50L344.21 42.80L343.05 42.10L341.89 41.41L340.73 40.72L339.57 40.04L338.40 39.36L337.24 38.68L336.08 38.00" stroke="#218066" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M180.92 38.00L182.21 38.00L183.50 38.00L184.80 38.00L186.09 38.00L187.38 38.00L188.68 38.00L189.97 38.00L191.26 38.00L192.56 38.00L193.85 38.00L195.14 38.00L196.43 38.00L197.73 38.00L199.02 38.00L200.31 38.00L201.61 38.00L202.90 38.00L204.19 38.00L205.49 38.00L206.78 38.00L208.07 38.00L209.36 38.00L210.66 38.00L211.95 38.00L213.24 38.00L214.54 38.00L215.83 38.00L217.12 38.00L218.42 38.00L219.71 38.00L221.00 38.00L222.30 38.00L223.59 38.00L224.88 38.00L226.17 38.00L227.47 38.00L228.76 38.00L230.05 38.00L231.35 38.00L232.64 38.00L233.93 38.00L235.23 38.00L236.52 38.00L237.81 38.00L239.10 38.00L240.40 38.00L241.69 38.00L242.98 38.00L244.28 38.00L245.57 38.00L246.86 38.00L248.16 38.00L249.45 38.00L250.74 38.00L252.03 38.00L253.33 38.00L254.62 38.00L255.91 38.00L257.21 38.00L258.50 38.00" stroke="#183655" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M336.08 38.00L334.79 38.00L333.50 38.00L332.20 38.00L330.91 38.00L329.62 38.00L328.32 38.00L327.03 38.00L325.74 38.00L324.44 38.00L323.15 38.00L321.86 38.00L320.57 38.00L319.27 38.00L317.98 38.00L316.69 38.00L315.39 38.00L314.10 38.00L312.81 38.00L311.51 38.00L310.22 38.00L308.93 38.00L307.64 38.00L306.34 38.00L305.05 38.00L303.76 38.00L302.46 38.00L301.17 38.00L299.88 38.00L298.58 38.00L297.29 38.00L296.00 38.00L294.70 38.00L293.41 38.00L292.12 38.00L290.83 38.00L289.53 38.00L288.24 38.00L286.95 38.00L285.65 38.00L284.36 38.00L283.07 38.00L281.77 38.00L280.48 38.00L279.19 38.00L277.90 38.00L276.60 38.00L275.31 38.00L274.02 38.00L272.72 38.00L271.43 38.00L270.14 38.00L268.84 38.00L267.55 38.00L266.26 38.00L264.97 38.00L263.67 38.00L262.38 38.00L261.09 38.00L259.79 38.00L258.50 38.00" stroke="#183655" stroke-width="4.5" fill="none" stroke-linejoin="round"/><circle cx="51.785306308390176" cy="176.2479251855077" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="465.21469369160985" cy="176.2479251855077" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="55.38220249315448" cy="167.8456123296459" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="461.61779750684553" cy="167.8456123296459" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="63.76646487082584" cy="150.79146160240896" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="453.2335351291742" cy="150.79146160240896" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="79.65039771357912" cy="124.39146619058332" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="437.34960228642086" cy="124.39146619058332" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="111.24494138680704" cy="85.69519127395834" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="405.75505861319294" cy="85.69519127395834" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="180.9183214004786" cy="38.00000000000003" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><circle cx="336.0816785995214" cy="38.00000000000003" r="3.1" fill="#183655" stroke="white" stroke-width="1.6"/><text x="25" y="258" text-anchor="start" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">Active branch for v = min(a, 1 − a)   ·   log scale</text><rect x="24.0" y="273" width="75.11576941117667" height="36" fill="#c66329" rx="0"/><text x="61.50788470558834" y="297" text-anchor="middle" fill="white" font-size="19" font-family="Georgia,serif" font-style="italic">G</text><rect x="99.01576941117668" y="273" width="46.59166762434206" height="36" fill="#9a4669" rx="0"/><text x="122.2616032233477" y="297" text-anchor="middle" fill="white" font-size="19" font-family="Georgia,serif" font-style="italic">B₆</text><path d="M99.01576941117668 309L99.01576941117668 315" stroke="#183655" stroke-width="1" fill="none" /><text x="99.01576941117668" y="334" text-anchor="middle" fill="#183655" font-size="14" font-family="Arial,sans-serif" font-style="normal">.0159</text><rect x="145.50743703551873" y="273" width="64.80700917649503" height="36" fill="#694e99" rx="0"/><text x="177.86094162376625" y="297" text-anchor="middle" fill="white" font-size="19" font-family="Georgia,serif" font-style="italic">B₅</text><path d="M145.50743703551873 309L145.50743703551873 315" stroke="#183655" stroke-width="1" fill="none" /><text x="145.50743703551873" y="334" text-anchor="middle" fill="#183655" font-size="14" font-family="Arial,sans-serif" font-style="normal">.0243</text><rect x="210.21444621201377" y="273" width="67.13078126230852" height="36" fill="#345eac" rx="0"/><text x="243.72983684316802" y="297" text-anchor="middle" fill="white" font-size="19" font-family="Georgia,serif" font-style="italic">B₄</text><path d="M210.21444621201377 309L210.21444621201377 315" stroke="#183655" stroke-width="1" fill="none" /><text x="210.21444621201377" y="334" text-anchor="middle" fill="#183655" font-size="14" font-family="Arial,sans-serif" font-style="normal">.0439</text><rect x="277.2452274743223" y="273" width="70.93597520268875" height="36" fill="#00758a" rx="0"/><text x="312.6632150756667" y="297" text-anchor="middle" fill="white" font-size="19" font-family="Georgia,serif" font-style="italic">B₃</text><path d="M277.2452274743223 309L277.2452274743223 315" stroke="#183655" stroke-width="1" fill="none" /><text x="277.2452274743223" y="334" text-anchor="middle" fill="#183655" font-size="14" font-family="Arial,sans-serif" font-style="normal">.0811</text><rect x="348.08120267701105" y="273" width="78.65793603965673" height="36" fill="#218066" rx="0"/><text x="387.3601706968394" y="297" text-anchor="middle" fill="white" font-size="19" font-family="Georgia,serif" font-style="italic">B₂</text><path d="M348.08120267701105 309L348.08120267701105 315" stroke="#183655" stroke-width="1" fill="none" /><text x="348.08120267701105" y="334" text-anchor="middle" fill="#183655" font-size="14" font-family="Arial,sans-serif" font-style="normal">.1551</text><rect x="426.6391387166678" y="273" width="49.460861283332214" height="36" fill="#183655" rx="0"/><text x="451.31956935833387" y="297" text-anchor="middle" fill="white" font-size="19" font-family="Georgia,serif" font-style="italic">B₁</text><path d="M426.6391387166678 309L426.6391387166678 315" stroke="#183655" stroke-width="1" fill="none" /><text x="426.6391387166678" y="334" text-anchor="middle" fill="#183655" font-size="14" font-family="Arial,sans-serif" font-style="normal">.3183</text></svg>
+<figcaption><strong>The seven-branch conjecture.</strong> The proposed profile is symmetric about ½. The colored strip shows which candidate is smallest from <i>v</i> = 0.008 to ½. The numbers mark the six transitions, rounded to four decimals.</figcaption></figure>
+<h3>Selected papers</h3>
+<ul><li><strong>Lei Yu</strong>, “Exact Gaussian Isoperimetry in Infinite Product Spaces” (2026). <a href="https://github.com/lei-yu/GaussianIsoperimetry">[Manuscript + code]</a></li>
+<li><strong>Lei Yu</strong>, “Dimension-Free Isoperimetry Near Gaussian Contact Points” (2026). <a href="https://arxiv.org/abs/2610.18351">[arXiv]</a></li>
+</ul>
+<details><summary>3 more works on this topic</summary><ul><li><strong>Lei Yu</strong>, “Sharp Small-Volume Isoperimetry from Log-Sobolev Inequalities” (2026). <a href="https://arxiv.org/abs/2609.23537">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “Large Deviations Principle for Isoperimetry and Its Equivalence to Nonlinear Log-Sobolev Inequalities” (2025). <a href="https://arxiv.org/abs/2510.04030">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “Exact Exponents for Concentration and Isoperimetry in Product Polish Spaces” (2024). <a href="https://arxiv.org/abs/2205.07596">[arXiv]</a></li>
+</ul></details>
+</section>
+<section id="boolean"><h2>Boolean functions and noise stability</h2>
+<p class="question">Which balanced Boolean function retains the most information when its input is corrupted by noise?</p><p>A dictator reads a single bit. Majority aggregates all the bits. Comparing these two rules leads to a broader question about extremizers of noise stability on the discrete cube. My work studies this question through Φ-stability, symmetric half-order stability, and the Fisher information of Boolean pairs.</p>
+<figure>
+<svg role="img" aria-label="Two balanced Boolean functions on the three-dimensional cube" viewBox="0 0 500 285" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow285" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#183655" d="M0 0L8 4L0 8Z"/></marker></defs><path d="M44 192L95 149" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M44 192L44 81" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M44 192L155 192" stroke="#183655" stroke-width="2.6" fill="none" stroke-dasharray="6 4"/><path d="M95 149L95 38" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M95 149L206 149" stroke="#183655" stroke-width="2.6" fill="none" stroke-dasharray="6 4"/><path d="M44 81L95 38" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M44 81L155 81" stroke="#183655" stroke-width="2.6" fill="none" stroke-dasharray="6 4"/><path d="M95 38L206 38" stroke="#183655" stroke-width="2.6" fill="none" stroke-dasharray="6 4"/><path d="M155 192L206 149" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M155 192L155 81" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M206 149L206 38" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M155 81L206 38" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><circle cx="44" cy="192" r="11" fill="#007f79" stroke="white" stroke-width="1.6"/><circle cx="95" cy="149" r="11" fill="#007f79" stroke="white" stroke-width="1.6"/><circle cx="44" cy="81" r="11" fill="#007f79" stroke="white" stroke-width="1.6"/><circle cx="95" cy="38" r="11" fill="#007f79" stroke="white" stroke-width="1.6"/><circle cx="155" cy="192" r="11" fill="#c66329" stroke="white" stroke-width="1.6"/><circle cx="206" cy="149" r="11" fill="#c66329" stroke="white" stroke-width="1.6"/><circle cx="155" cy="81" r="11" fill="#c66329" stroke="white" stroke-width="1.6"/><circle cx="206" cy="38" r="11" fill="#c66329" stroke="white" stroke-width="1.6"/><text x="125" y="235" text-anchor="middle" fill="#183655" font-size="21" font-family="Georgia,serif" font-style="italic">Dictator</text><text x="125" y="260" text-anchor="middle" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">4 crossing edges</text><path d="M291 192L342 149" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M291 192L291 81" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M291 192L402 192" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M342 149L342 38" stroke="#183655" stroke-width="2.6" fill="none" stroke-dasharray="6 4"/><path d="M342 149L453 149" stroke="#183655" stroke-width="2.6" fill="none" stroke-dasharray="6 4"/><path d="M291 81L342 38" stroke="#183655" stroke-width="2.6" fill="none" stroke-dasharray="6 4"/><path d="M291 81L402 81" stroke="#183655" stroke-width="2.6" fill="none" stroke-dasharray="6 4"/><path d="M342 38L453 38" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M402 192L453 149" stroke="#183655" stroke-width="2.6" fill="none" stroke-dasharray="6 4"/><path d="M402 192L402 81" stroke="#183655" stroke-width="2.6" fill="none" stroke-dasharray="6 4"/><path d="M453 149L453 38" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><path d="M402 81L453 38" stroke="#b4c5d0" stroke-width="2.6" fill="none" /><circle cx="291" cy="192" r="11" fill="#007f79" stroke="white" stroke-width="1.6"/><circle cx="342" cy="149" r="11" fill="#007f79" stroke="white" stroke-width="1.6"/><circle cx="291" cy="81" r="11" fill="#007f79" stroke="white" stroke-width="1.6"/><circle cx="342" cy="38" r="11" fill="#c66329" stroke="white" stroke-width="1.6"/><circle cx="402" cy="192" r="11" fill="#007f79" stroke="white" stroke-width="1.6"/><circle cx="453" cy="149" r="11" fill="#c66329" stroke="white" stroke-width="1.6"/><circle cx="402" cy="81" r="11" fill="#c66329" stroke="white" stroke-width="1.6"/><circle cx="453" cy="38" r="11" fill="#c66329" stroke="white" stroke-width="1.6"/><text x="372" y="235" text-anchor="middle" fill="#183655" font-size="21" font-family="Georgia,serif" font-style="italic">Majority</text><text x="372" y="260" text-anchor="middle" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">6 crossing edges</text></svg>
+<figcaption><strong>Two ways to split the discrete cube.</strong> Colors encode the two outputs. Flipping one bit changes the output exactly along a dashed edge. For a uniformly chosen edge, the probabilities are ⅓ and ½, respectively.</figcaption></figure>
+<h3>Selected papers</h3>
+<ul><li>Jun Chen, Shun Watanabe, <strong>Lei Yu</strong>, “Symmetric Noise Stability on the Hypercube: Order 1/2” (2026). <a href="https://arxiv.org/abs/2612.13118">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “Noise Stability on the Hypercube: Order 1/2” (2026). <a href="https://github.com/lei-yu/NoiseStability">[Manuscript + code]</a> <a href="https://arxiv.org/abs/2611.00868">[Earlier version]</a></li>
+</ul>
+<details><summary>7 more works on this topic</summary><ul><li>Jun Chen, Shun Watanabe, <strong>Lei Yu</strong>, “A Sharp Fisher-Information Inequality for Boolean Pairs: Proof of the Amari–Kobayashi Conjecture” (2026). <a href="https://arxiv.org/abs/2610.39355">[arXiv]</a> <a href="https://github.com/lei-yu/Amari-Kobayashi-Conjecture">[Code]</a></li>
+<li>Jun Chen, Shun Watanabe, and <strong>Lei Yu</strong>, “On The Most Discriminative Boolean Functions for Correlated Sources” (2026). <a href="https://arxiv.org/abs/2607.28162">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “Local Optimality of Dictator Functions with Applications to Courtade–Kumar and Li–Médard Conjectures” (2026). <a href="https://arxiv.org/abs/2410.10147">[arXiv]</a> <a href="https://www.dropbox.com/scl/fi/v4jyya1jes3y9opzjldj3/MatlabCodes.zip?rlkey=8hwugowxc7qwiomw80xw8v2cf&amp;st=wcf1y6a2&amp;dl=0">[MATLAB]</a></li>
+<li><strong>Lei Yu</strong>, “On the Φ-Stability and Related Conjectures” (2023). <a href="https://link.springer.com/article/10.1007/s00440-023-01209-5">[Publisher]</a> <a href="https://arxiv.org/abs/2104.08740">[arXiv]</a> <a href="https://www.dropbox.com/s/kll3157wfuwaw7c/code.nb?dl=0">[Mathematica]</a></li>
+<li><strong>Lei Yu</strong> and Vincent Y. F. Tan, “On Non-Interactive Simulation of Binary Random Variables” (2021). <a href="https://arxiv.org/abs/1904.03932">[arXiv]</a> <a href="https://drive.google.com/open?id=1IIt-8MURilr1O9ZDyhF_FqIzDsYYaX5d">[Slides]</a></li>
+<li><strong>Lei Yu</strong>, “Symmetric Noise Stability on the Hypercube: Near Half-Order” (2026). <a href="https://github.com/lei-yu/lei-yu.github.io/blob/master/NoiseStability-20261026.pdf">[PDF]</a> <a href="https://github.com/lei-yu/lei-yu.github.io/blob/master/codes.zip">[Code]</a></li>
+<li><strong>Lei Yu</strong>, “On Binary Maximal Correlation and Its Connections to Noise Stability” (2019). <a href="https://drive.google.com/open?id=1Qrj84WopUODWmnRnrO8tgG0Rs2eZE_MK">[PDF]</a></li>
+</ul></details>
+</section>
+<section id="entropy"><h2>Entropy and functional inequalities</h2>
+<p class="question">How quickly does a noisy channel or a diffusion erase information?</p><p>I study sharp inequalities that quantify this loss. One line of work strengthens Brascamp–Lieb and hypercontractivity inequalities and studies how their constants behave under products. Another tracks Rényi entropy and Fisher information along heat flows on manifolds.</p>
+<figure>
+<svg role="img" aria-label="Densities of an equal mixture of two Gaussian distributions under heat flow" viewBox="0 0 500 286" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow286" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#183655" d="M0 0L8 4L0 8Z"/></marker></defs><path d="M27 234L475 234" stroke="#b4c5d0" stroke-width="2" fill="none" /><path d="M27.00 234.00L28.49 234.00L29.97 234.00L31.46 234.00L32.95 234.00L34.43 234.00L35.92 234.00L37.41 234.00L38.89 234.00L40.38 234.00L41.87 234.00L43.35 234.00L44.84 234.00L46.33 234.00L47.81 234.00L49.30 234.00L50.79 234.00L52.27 234.00L53.76 234.00L55.25 234.00L56.73 234.00L58.22 234.00L59.71 234.00L61.19 234.00L62.68 234.00L64.17 234.00L65.65 234.00L67.14 234.00L68.63 234.00L70.11 234.00L71.60 234.00L73.09 234.00L74.57 234.00L76.06 234.00L77.55 234.00L79.03 234.00L80.52 234.00L82.01 234.00L83.49 234.00L84.98 234.00L86.47 234.00L87.95 234.00L89.44 234.00L90.93 234.00L92.41 234.00L93.90 234.00L95.39 234.00L96.87 234.00L98.36 234.00L99.85 233.99L101.33 233.99L102.82 233.99L104.31 233.98L105.79 233.97L107.28 233.96L108.77 233.95L110.25 233.93L111.74 233.91L113.23 233.88L114.71 233.84L116.20 233.78L117.69 233.71L119.17 233.62L120.66 233.51L122.15 233.36L123.63 233.17L125.12 232.93L126.61 232.63L128.09 232.26L129.58 231.80L131.07 231.23L132.55 230.55L134.04 229.72L135.53 228.72L137.01 227.53L138.50 226.11L139.99 224.45L141.47 222.50L142.96 220.24L144.45 217.64L145.93 214.67L147.42 211.28L148.91 207.47L150.39 203.21L151.88 198.47L153.37 193.26L154.85 187.56L156.34 181.38L157.83 174.74L159.31 167.67L160.80 160.20L162.29 152.38L163.77 144.28L165.26 135.97L166.75 127.53L168.23 119.07L169.72 110.68L171.21 102.48L172.69 94.58L174.18 87.10L175.67 80.15L177.15 73.84L178.64 68.28L180.13 63.56L181.61 59.76L183.10 56.95L184.59 55.18L186.07 54.49L187.56 54.87L189.05 56.34L190.53 58.85L192.02 62.38L193.51 66.84L194.99 72.17L196.48 78.28L197.97 85.05L199.45 92.40L200.94 100.19L202.43 108.32L203.91 116.66L205.40 125.11L206.89 133.57L208.37 141.92L209.86 150.09L211.35 157.99L212.83 165.57L214.32 172.76L215.81 179.53L217.29 185.84L218.78 191.68L220.27 197.03L221.75 201.90L223.24 206.30L224.73 210.24L226.21 213.74L227.70 216.82L229.19 219.53L230.67 221.88L232.16 223.90L233.65 225.64L235.13 227.11L236.62 228.35L238.11 229.38L239.59 230.23L241.08 230.92L242.57 231.47L244.05 231.90L245.54 232.22L247.03 232.44L248.51 232.57L250.00 232.61L251.49 232.57L252.97 232.44L254.46 232.22L255.95 231.90L257.43 231.47L258.92 230.92L260.41 230.23L261.89 229.38L263.38 228.35L264.87 227.11L266.35 225.64L267.84 223.90L269.33 221.88L270.81 219.53L272.30 216.82L273.79 213.74L275.27 210.24L276.76 206.30L278.25 201.90L279.73 197.03L281.22 191.68L282.71 185.84L284.19 179.53L285.68 172.76L287.17 165.57L288.65 157.99L290.14 150.09L291.63 141.92L293.11 133.57L294.60 125.11L296.09 116.66L297.57 108.32L299.06 100.19L300.55 92.40L302.03 85.05L303.52 78.28L305.01 72.17L306.49 66.84L307.98 62.38L309.47 58.85L310.95 56.34L312.44 54.87L313.93 54.49L315.41 55.18L316.90 56.95L318.39 59.76L319.87 63.56L321.36 68.28L322.85 73.84L324.33 80.15L325.82 87.10L327.31 94.58L328.79 102.48L330.28 110.68L331.77 119.07L333.25 127.53L334.74 135.97L336.23 144.28L337.71 152.38L339.20 160.20L340.69 167.67L342.17 174.74L343.66 181.38L345.15 187.56L346.63 193.26L348.12 198.47L349.61 203.21L351.09 207.47L352.58 211.28L354.07 214.67L355.55 217.64L357.04 220.24L358.53 222.50L360.01 224.45L361.50 226.11L362.99 227.53L364.47 228.72L365.96 229.72L367.45 230.55L368.93 231.23L370.42 231.80L371.91 232.26L373.39 232.63L374.88 232.93L376.37 233.17L377.85 233.36L379.34 233.51L380.83 233.62L382.31 233.71L383.80 233.78L385.29 233.84L386.77 233.88L388.26 233.91L389.75 233.93L391.23 233.95L392.72 233.96L394.21 233.97L395.69 233.98L397.18 233.99L398.67 233.99L400.15 233.99L401.64 234.00L403.13 234.00L404.61 234.00L406.10 234.00L407.59 234.00L409.07 234.00L410.56 234.00L412.05 234.00L413.53 234.00L415.02 234.00L416.51 234.00L417.99 234.00L419.48 234.00L420.97 234.00L422.45 234.00L423.94 234.00L425.43 234.00L426.91 234.00L428.40 234.00L429.89 234.00L431.37 234.00L432.86 234.00L434.35 234.00L435.83 234.00L437.32 234.00L438.81 234.00L440.29 234.00L441.78 234.00L443.27 234.00L444.75 234.00L446.24 234.00L447.73 234.00L449.21 234.00L450.70 234.00L452.19 234.00L453.67 234.00L455.16 234.00L456.65 234.00L458.13 234.00L459.62 234.00L461.11 234.00L462.59 234.00L464.08 234.00L465.57 234.00L467.05 234.00L468.54 234.00L470.03 234.00L471.51 234.00L473.00 234.00" stroke="#c66329" stroke-width="3.4" fill="none" stroke-linejoin="round"/><path d="M85 260L111 260" stroke="#c66329" stroke-width="3" fill="none" /><text x="120" y="265" text-anchor="start" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">t = 0</text><path d="M27.00 233.99L28.49 233.99L29.97 233.99L31.46 233.98L32.95 233.98L34.43 233.98L35.92 233.97L37.41 233.97L38.89 233.96L40.38 233.96L41.87 233.95L43.35 233.94L44.84 233.93L46.33 233.92L47.81 233.91L49.30 233.90L50.79 233.88L52.27 233.86L53.76 233.84L55.25 233.82L56.73 233.79L58.22 233.76L59.71 233.72L61.19 233.68L62.68 233.64L64.17 233.58L65.65 233.53L67.14 233.46L68.63 233.39L70.11 233.30L71.60 233.21L73.09 233.11L74.57 233.00L76.06 232.87L77.55 232.73L79.03 232.57L80.52 232.39L82.01 232.20L83.49 231.99L84.98 231.76L86.47 231.50L87.95 231.22L89.44 230.91L90.93 230.57L92.41 230.21L93.90 229.81L95.39 229.37L96.87 228.90L98.36 228.39L99.85 227.83L101.33 227.24L102.82 226.60L104.31 225.91L105.79 225.17L107.28 224.37L108.77 223.53L110.25 222.62L111.74 221.66L113.23 220.64L114.71 219.56L116.20 218.41L117.69 217.21L119.17 215.93L120.66 214.59L122.15 213.19L123.63 211.72L125.12 210.18L126.61 208.58L128.09 206.91L129.58 205.18L131.07 203.39L132.55 201.54L134.04 199.64L135.53 197.68L137.01 195.67L138.50 193.61L139.99 191.51L141.47 189.37L142.96 187.20L144.45 185.01L145.93 182.79L147.42 180.56L148.91 178.32L150.39 176.07L151.88 173.84L153.37 171.62L154.85 169.41L156.34 167.24L157.83 165.11L159.31 163.02L160.80 160.98L162.29 159.01L163.77 157.10L165.26 155.27L166.75 153.53L168.23 151.88L169.72 150.33L171.21 148.88L172.69 147.55L174.18 146.33L175.67 145.24L177.15 144.28L178.64 143.45L180.13 142.75L181.61 142.20L183.10 141.78L184.59 141.51L186.07 141.38L187.56 141.40L189.05 141.56L190.53 141.86L192.02 142.30L193.51 142.87L194.99 143.58L196.48 144.41L197.97 145.37L199.45 146.44L200.94 147.63L202.43 148.91L203.91 150.30L205.40 151.77L206.89 153.32L208.37 154.94L209.86 156.62L211.35 158.36L212.83 160.13L214.32 161.94L215.81 163.77L217.29 165.62L218.78 167.46L220.27 169.30L221.75 171.13L223.24 172.92L224.73 174.68L226.21 176.39L227.70 178.05L229.19 179.64L230.67 181.16L232.16 182.61L233.65 183.96L235.13 185.22L236.62 186.38L238.11 187.44L239.59 188.38L241.08 189.21L242.57 189.92L244.05 190.50L245.54 190.96L247.03 191.29L248.51 191.49L250.00 191.55L251.49 191.49L252.97 191.29L254.46 190.96L255.95 190.50L257.43 189.92L258.92 189.21L260.41 188.38L261.89 187.44L263.38 186.38L264.87 185.22L266.35 183.96L267.84 182.61L269.33 181.16L270.81 179.64L272.30 178.05L273.79 176.39L275.27 174.68L276.76 172.92L278.25 171.13L279.73 169.30L281.22 167.46L282.71 165.62L284.19 163.77L285.68 161.94L287.17 160.13L288.65 158.36L290.14 156.62L291.63 154.94L293.11 153.32L294.60 151.77L296.09 150.30L297.57 148.91L299.06 147.63L300.55 146.44L302.03 145.37L303.52 144.41L305.01 143.58L306.49 142.87L307.98 142.30L309.47 141.86L310.95 141.56L312.44 141.40L313.93 141.38L315.41 141.51L316.90 141.78L318.39 142.20L319.87 142.75L321.36 143.45L322.85 144.28L324.33 145.24L325.82 146.33L327.31 147.55L328.79 148.88L330.28 150.33L331.77 151.88L333.25 153.53L334.74 155.27L336.23 157.10L337.71 159.01L339.20 160.98L340.69 163.02L342.17 165.11L343.66 167.24L345.15 169.41L346.63 171.62L348.12 173.84L349.61 176.07L351.09 178.32L352.58 180.56L354.07 182.79L355.55 185.01L357.04 187.20L358.53 189.37L360.01 191.51L361.50 193.61L362.99 195.67L364.47 197.68L365.96 199.64L367.45 201.54L368.93 203.39L370.42 205.18L371.91 206.91L373.39 208.58L374.88 210.18L376.37 211.72L377.85 213.19L379.34 214.59L380.83 215.93L382.31 217.21L383.80 218.41L385.29 219.56L386.77 220.64L388.26 221.66L389.75 222.62L391.23 223.53L392.72 224.37L394.21 225.17L395.69 225.91L397.18 226.60L398.67 227.24L400.15 227.83L401.64 228.39L403.13 228.90L404.61 229.37L406.10 229.81L407.59 230.21L409.07 230.57L410.56 230.91L412.05 231.22L413.53 231.50L415.02 231.76L416.51 231.99L417.99 232.20L419.48 232.39L420.97 232.57L422.45 232.73L423.94 232.87L425.43 233.00L426.91 233.11L428.40 233.21L429.89 233.30L431.37 233.39L432.86 233.46L434.35 233.53L435.83 233.58L437.32 233.64L438.81 233.68L440.29 233.72L441.78 233.76L443.27 233.79L444.75 233.82L446.24 233.84L447.73 233.86L449.21 233.88L450.70 233.90L452.19 233.91L453.67 233.92L455.16 233.93L456.65 233.94L458.13 233.95L459.62 233.96L461.11 233.96L462.59 233.97L464.08 233.97L465.57 233.98L467.05 233.98L468.54 233.98L470.03 233.99L471.51 233.99L473.00 233.99" stroke="#007f79" stroke-width="3.4" fill="none" stroke-linejoin="round"/><path d="M217 260L243 260" stroke="#007f79" stroke-width="3" fill="none" /><text x="252" y="265" text-anchor="start" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">t = 0.5</text><path d="M27.00 231.06L28.49 230.90L29.97 230.73L31.46 230.56L32.95 230.37L34.43 230.18L35.92 229.98L37.41 229.78L38.89 229.56L40.38 229.34L41.87 229.10L43.35 228.86L44.84 228.61L46.33 228.34L47.81 228.07L49.30 227.79L50.79 227.50L52.27 227.20L53.76 226.89L55.25 226.56L56.73 226.23L58.22 225.88L59.71 225.53L61.19 225.16L62.68 224.78L64.17 224.39L65.65 223.99L67.14 223.57L68.63 223.15L70.11 222.71L71.60 222.26L73.09 221.80L74.57 221.33L76.06 220.84L77.55 220.35L79.03 219.84L80.52 219.32L82.01 218.78L83.49 218.24L84.98 217.68L86.47 217.12L87.95 216.54L89.44 215.95L90.93 215.35L92.41 214.74L93.90 214.12L95.39 213.48L96.87 212.84L98.36 212.19L99.85 211.53L101.33 210.86L102.82 210.18L104.31 209.50L105.79 208.80L107.28 208.10L108.77 207.39L110.25 206.68L111.74 205.96L113.23 205.23L114.71 204.50L116.20 203.76L117.69 203.02L119.17 202.27L120.66 201.53L122.15 200.78L123.63 200.02L125.12 199.27L126.61 198.52L128.09 197.76L129.58 197.01L131.07 196.26L132.55 195.51L134.04 194.76L135.53 194.02L137.01 193.28L138.50 192.54L139.99 191.81L141.47 191.08L142.96 190.36L144.45 189.65L145.93 188.94L147.42 188.24L148.91 187.55L150.39 186.87L151.88 186.20L153.37 185.54L154.85 184.88L156.34 184.24L157.83 183.61L159.31 183.00L160.80 182.39L162.29 181.80L163.77 181.22L165.26 180.65L166.75 180.10L168.23 179.56L169.72 179.03L171.21 178.52L172.69 178.03L174.18 177.55L175.67 177.08L177.15 176.63L178.64 176.19L180.13 175.77L181.61 175.36L183.10 174.97L184.59 174.59L186.07 174.23L187.56 173.88L189.05 173.55L190.53 173.23L192.02 172.93L193.51 172.64L194.99 172.36L196.48 172.10L197.97 171.85L199.45 171.62L200.94 171.39L202.43 171.18L203.91 170.98L205.40 170.80L206.89 170.62L208.37 170.46L209.86 170.31L211.35 170.16L212.83 170.03L214.32 169.90L215.81 169.79L217.29 169.68L218.78 169.58L220.27 169.49L221.75 169.41L223.24 169.33L224.73 169.26L226.21 169.20L227.70 169.14L229.19 169.09L230.67 169.04L232.16 169.00L233.65 168.96L235.13 168.93L236.62 168.90L238.11 168.88L239.59 168.85L241.08 168.84L242.57 168.82L244.05 168.81L245.54 168.80L247.03 168.79L248.51 168.79L250.00 168.79L251.49 168.79L252.97 168.79L254.46 168.80L255.95 168.81L257.43 168.82L258.92 168.84L260.41 168.85L261.89 168.88L263.38 168.90L264.87 168.93L266.35 168.96L267.84 169.00L269.33 169.04L270.81 169.09L272.30 169.14L273.79 169.20L275.27 169.26L276.76 169.33L278.25 169.41L279.73 169.49L281.22 169.58L282.71 169.68L284.19 169.79L285.68 169.90L287.17 170.03L288.65 170.16L290.14 170.31L291.63 170.46L293.11 170.62L294.60 170.80L296.09 170.98L297.57 171.18L299.06 171.39L300.55 171.62L302.03 171.85L303.52 172.10L305.01 172.36L306.49 172.64L307.98 172.93L309.47 173.23L310.95 173.55L312.44 173.88L313.93 174.23L315.41 174.59L316.90 174.97L318.39 175.36L319.87 175.77L321.36 176.19L322.85 176.63L324.33 177.08L325.82 177.55L327.31 178.03L328.79 178.52L330.28 179.03L331.77 179.56L333.25 180.10L334.74 180.65L336.23 181.22L337.71 181.80L339.20 182.39L340.69 183.00L342.17 183.61L343.66 184.24L345.15 184.88L346.63 185.54L348.12 186.20L349.61 186.87L351.09 187.55L352.58 188.24L354.07 188.94L355.55 189.65L357.04 190.36L358.53 191.08L360.01 191.81L361.50 192.54L362.99 193.28L364.47 194.02L365.96 194.76L367.45 195.51L368.93 196.26L370.42 197.01L371.91 197.76L373.39 198.52L374.88 199.27L376.37 200.02L377.85 200.78L379.34 201.53L380.83 202.27L382.31 203.02L383.80 203.76L385.29 204.50L386.77 205.23L388.26 205.96L389.75 206.68L391.23 207.39L392.72 208.10L394.21 208.80L395.69 209.50L397.18 210.18L398.67 210.86L400.15 211.53L401.64 212.19L403.13 212.84L404.61 213.48L406.10 214.12L407.59 214.74L409.07 215.35L410.56 215.95L412.05 216.54L413.53 217.12L415.02 217.68L416.51 218.24L417.99 218.78L419.48 219.32L420.97 219.84L422.45 220.35L423.94 220.84L425.43 221.33L426.91 221.80L428.40 222.26L429.89 222.71L431.37 223.15L432.86 223.57L434.35 223.99L435.83 224.39L437.32 224.78L438.81 225.16L440.29 225.53L441.78 225.88L443.27 226.23L444.75 226.56L446.24 226.89L447.73 227.20L449.21 227.50L450.70 227.79L452.19 228.07L453.67 228.34L455.16 228.61L456.65 228.86L458.13 229.10L459.62 229.34L461.11 229.56L462.59 229.78L464.08 229.98L465.57 230.18L467.05 230.37L468.54 230.56L470.03 230.73L471.51 230.90L473.00 231.06" stroke="#24619c" stroke-width="3.4" fill="none" stroke-linejoin="round"/><path d="M349 260L375 260" stroke="#24619c" stroke-width="3" fill="none" /><text x="384" y="265" text-anchor="start" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">t = 2</text><text x="186.28571428571428" y="38" text-anchor="middle" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">−2</text><text x="313.7142857142857" y="38" text-anchor="middle" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">2</text></svg>
+<figcaption><strong>Heat flow from two Gaussian peaks.</strong> The initial density is an equal mixture with means −2 and 2 and variance 0.36 in each component. At time <i>t</i>, the heat equation adds 2<i>t</i> to each variance.</figcaption></figure>
+<h3>Selected papers</h3>
+<ul><li><strong>Lei Yu</strong>, “Strong Brascamp-Lieb and Hypercontractivity Inequalities” (2021). <a href="https://arxiv.org/abs/2102.06935">[arXiv]</a> <a href="https://www.dropbox.com/s/dmmr7ywonmpncp4/BL-Inequality_submitted3.pdf?dl=0">[Updated]</a></li>
+<li>Hao Wu and <strong>Lei Yu</strong>, “On the Concavity of Rényi Entropy and Rényi Entropy Power along Heat Flows on Manifolds” (2026). <a href="https://arxiv.org/abs/2611.13040">[arXiv]</a></li>
+</ul>
+<details><summary>7 more works on this topic</summary><ul><li><strong>Lei Yu</strong> and Venkat Anantharam, “On Tensorized Φ-Strong Data Processing Inequality Constants” (2021). <a href="https://github.com/lei-yu/lei-yu.github.io/blob/master/SDPI.pdf">[PDF]</a></li>
+<li>Hao Wu and <strong>Lei Yu</strong>, “Entropic Isoperimetric and Cramér–Rao Inequalities for Rényi–Fisher Information” (2026). <a href="https://arxiv.org/abs/2504.01837">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “Rényi Resolvability, Noise Stability, and Anti-contractivity” (2025). <a href="https://arxiv.org/abs/2402.07660">[arXiv]</a></li>
+<li>Hao Wu, <strong>Lei Yu</strong>, Laigang Guo, “On the Complete Monotonicity of Rényi Entropy” (2025). <a href="https://arxiv.org/abs/2312.01819">[arXiv]</a></li>
+<li><strong>Lei Yu</strong> and Hao Wu, “Rényi–Sobolev Inequalities and Connections to Spectral Graph Theory” (2024). <a href="https://arxiv.org/abs/2306.12288">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “The entropy method in large deviation theory” (2022). <a href="https://arxiv.org/abs/2210.13121">[arXiv]</a> <a href="https://www.researchgate.net/publication/364689582_The_Entropy_Method_in_Large_Deviation_Theory">[ResearchGate]</a> · Included in The Entropy Method</li>
+<li><strong>Lei Yu</strong>, “Information Spectrum, Concentration Spectrum, Rényi Transform, and Decomposition Problems” (2019). <i>Included in The Entropy Method</i></li>
+</ul></details>
+</section>
+<section id="combinatorics"><h2>Extremal combinatorics and coding</h2>
+<p class="question">How large can two binary codebooks be if their sum must identify both transmitted words?</p><p>This zero-error coding problem asks for a pair of sets on which coordinatewise addition is injective. I also study how the size and structure of a family of binary vectors constrain its average Hamming distance, its first-level Fourier weight, and the frequencies of its coordinates.</p>
+<figure>
+<svg role="img" aria-label="A uniquely decodable pair of binary codebooks with six distinct sums" viewBox="0 0 500 289" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow289" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#183655" d="M0 0L8 4L0 8Z"/></marker></defs><text x="173" y="77" text-anchor="middle" fill="#007f79" font-size="23" font-family="Arial,sans-serif" font-style="normal">00</text><rect x="118" y="96" width="110" height="68" fill="#dce9f6" rx="3"/><text x="173" y="138" text-anchor="middle" fill="#183655" font-size="25" font-family="Arial,sans-serif" font-style="normal">00</text><rect x="118" y="169" width="110" height="68" fill="#cdeae5" rx="3"/><text x="173" y="211" text-anchor="middle" fill="#183655" font-size="25" font-family="Arial,sans-serif" font-style="normal">11</text><text x="288" y="77" text-anchor="middle" fill="#007f79" font-size="23" font-family="Arial,sans-serif" font-style="normal">01</text><rect x="233" y="96" width="110" height="68" fill="#dce9f6" rx="3"/><text x="288" y="138" text-anchor="middle" fill="#183655" font-size="25" font-family="Arial,sans-serif" font-style="normal">01</text><rect x="233" y="169" width="110" height="68" fill="#cdeae5" rx="3"/><text x="288" y="211" text-anchor="middle" fill="#183655" font-size="25" font-family="Arial,sans-serif" font-style="normal">12</text><text x="403" y="77" text-anchor="middle" fill="#007f79" font-size="23" font-family="Arial,sans-serif" font-style="normal">10</text><rect x="348" y="96" width="110" height="68" fill="#dce9f6" rx="3"/><text x="403" y="138" text-anchor="middle" fill="#183655" font-size="25" font-family="Arial,sans-serif" font-style="normal">10</text><rect x="348" y="169" width="110" height="68" fill="#cdeae5" rx="3"/><text x="403" y="211" text-anchor="middle" fill="#183655" font-size="25" font-family="Arial,sans-serif" font-style="normal">21</text><text x="80" y="138" text-anchor="middle" fill="#24619c" font-size="23" font-family="Arial,sans-serif" font-style="normal">00</text><text x="80" y="211" text-anchor="middle" fill="#24619c" font-size="23" font-family="Arial,sans-serif" font-style="normal">11</text><text x="80" y="78" text-anchor="middle" fill="#183655" font-size="28" font-family="Arial,sans-serif" font-style="normal">+</text><text x="289" y="35" text-anchor="middle" fill="#007f79" font-size="18" font-family="Arial,sans-serif" font-style="normal">Codebook B</text><text x="80" y="269" text-anchor="middle" fill="#24619c" font-size="17" font-family="Arial,sans-serif" font-style="normal">Codebook A</text><text x="289" y="269" text-anchor="middle" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">Six distinct sums</text></svg>
+<figcaption><strong>A uniquely decodable code pair.</strong> Each cell contains the ordinary integer sum of its row and column words. All six outputs are distinct, so the receiver can recover both inputs.</figcaption></figure>
+<h3>Selected papers</h3>
+<ul><li><strong>Lei Yu</strong>, “A Continuous Projection Converse and a Weighted Construction for Uniquely Decodable Code Pairs” (2026). <a href="https://arxiv.org/abs/2609.33625">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “Dimension-Free Bounds for the Union-Closed Sets Conjecture” (2023). <a href="https://www.mdpi.com/1099-4300/25/5/767">[Publisher]</a> <a href="https://arxiv.org/abs/2212.00658">[arXiv]</a> <a href="https://1drv.ms/u/s!Aqo6WBKbr81qhpMlJZdzoQEPsogXKQ?e=GOHtgE">[Mathematica]</a></li>
+</ul>
+<details><summary>5 more works on this topic</summary><ul><li><strong>Lei Yu</strong>, “A Sharp Small-Coefficient Variant of Khintchine&#x27;s Inequality and the Sharp 2/π Theorem” (2026). <a href="https://arxiv.org/abs/2608.29703">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “On Average Distance, Level-1 Fourier Weight, and Chang&#x27;s Lemma” (2025). <a href="https://arxiv.org/abs/2504.02593">[arXiv]</a></li>
+<li>Fan Chang, Guowei Sun, and <strong>Lei Yu</strong>, “Functional inequalities and random walks on increasing subsets of the hypercube” (2026). <a href="https://arxiv.org/pdf/2506.09852">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “Edge-Isoperimetric Inequalities and Ball-Noise Stability: Linear Programming and Probabilistic Approaches” (2022). <a href="https://arxiv.org/abs/2002.03296">[arXiv]</a></li>
+<li><strong>Lei Yu</strong> and Vincent Y. F. Tan, “An Improved Linear Programming Bound on the Average Distance of a Binary Code” (2019). <a href="https://arxiv.org/abs/1910.09416">[arXiv]</a> <a href="https://drive.google.com/open?id=1-tvUedeqeKdrw_wH8UtxJgTa_A5fb2Dt">[Slides]</a></li>
+</ul></details>
+</section>
+<section id="common"><h2>Common information and simulation</h2>
+<p class="question">How much shared randomness does it take to generate a prescribed joint distribution?</p><p>In exact synthesis, two terminals must reproduce the target law exactly. In noninteractive simulation, the terminals start with correlated observations and process them locally. My work studies both tasks for discrete and Gaussian sources, using coupling and Rényi divergence to quantify the cost of simulation.</p>
+<figure>
+<svg role="img" aria-label="Synthesis from a shared seed and noninteractive simulation from correlated inputs" viewBox="0 0 500 290" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow290" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#183655" d="M0 0L8 4L0 8Z"/></marker></defs><path d="M125 94L56 177" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow290)"/><rect x="19.5" y="179" width="73" height="44" fill="#007f79" rx="6"/><text x="56" y="208" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">X</text><path d="M125 94L195 177" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow290)"/><rect x="158.5" y="179" width="73" height="44" fill="#007f79" rx="6"/><text x="195" y="208" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">Y</text><rect x="88.5" y="53" width="73" height="44" fill="#183655" rx="6"/><text x="125" y="82" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">W</text><path d="M250 30L250 255" stroke="#b4c5d0" stroke-width="1" fill="none" /><path d="M305 97L305 177" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow290)"/><rect x="268.5" y="53" width="73" height="44" fill="#183655" rx="6"/><text x="305" y="82" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">U</text><rect x="261.0" y="179" width="88" height="44" fill="#007f79" rx="6"/><text x="305" y="208" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">f(U)</text><path d="M444 97L444 177" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow290)"/><rect x="407.5" y="53" width="73" height="44" fill="#183655" rx="6"/><text x="444" y="82" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">V</text><rect x="400.0" y="179" width="88" height="44" fill="#007f79" rx="6"/><text x="444" y="208" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">g(V)</text><path d="M342 75L407 75" stroke="#c66329" stroke-width="3" fill="none" stroke-dasharray="5 4"/><text x="125" y="34" text-anchor="middle" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">Shared seed</text><text x="125" y="263" text-anchor="middle" fill="#183655" font-size="21" font-family="Georgia,serif" font-style="italic">Synthesis</text><text x="374" y="34" text-anchor="middle" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">Correlated inputs</text><text x="374" y="263" text-anchor="middle" fill="#183655" font-size="21" font-family="Georgia,serif" font-style="italic">Local processing</text></svg>
+<figcaption><strong>Two models for generating dependence.</strong> On the left, the outputs are conditionally independent given a shared seed. On the right, each terminal sees only its own input. Neither model requires communication between the terminals.</figcaption></figure>
+<h3>Selected papers</h3>
+<ul><li><strong>Lei Yu</strong>, “Exact Common Information and Exact Channel Synthesis for Correlated Discrete Sources” (2026). <a href="https://arxiv.org/abs/2609.24120">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “Exact Common Information and Exact Channel Synthesis for Correlated Gaussian Sources” (2026). <a href="https://arxiv.org/abs/2608.26012">[arXiv]</a></li>
+</ul>
+<details><summary>13 more works on this topic</summary><ul><li><strong>Lei Yu</strong>, “Rényi Common Information for Doubly Symmetric Binary Sources” (2024). <a href="https://arxiv.org/abs/2407.06132">[arXiv]</a></li>
+<li><strong>Lei Yu</strong> and Venkat Anantharam, “Sequential Channel Synthesis” (2023). <a href="https://arxiv.org/abs/2202.03100">[arXiv]</a></li>
+<li><strong>Lei Yu</strong> and Vincent Y. F. Tan, “On exact and ∞-Rényi common informations” (2020). <a href="https://arxiv.org/abs/1810.00295">[arXiv]</a> <a href="https://drive.google.com/file/d/18JLlAApx2gekDmEpj9nkc3FeQSMAWcWC/view?usp=sharing">[Slides]</a> <a href="https://drive.google.com/open?id=1Jw0_WyJCgJTP9iWixKWjBGjGL8grXsxr">[Slides]</a></li>
+<li><strong>Lei Yu</strong> and Vincent Y. F. Tan, “Exact channel synthesis” (2020). <a href="https://arxiv.org/abs/1810.13246">[arXiv]</a> <a href="https://drive.google.com/file/d/1fX_T3BvdbkoI6_f7CaFXDzpCPTZ4oO4q/view?usp=sharing">[Slides]</a></li>
+<li><strong>Lei Yu</strong> and Vincent Y. F. Tan, “Simulation of random variables under Rényi divergence measures of all orders” (2019). <a href="https://ieeexplore.ieee.org/document/8604085">[Publisher]</a> <a href="https://arxiv.org/abs/1805.12451">[arXiv]</a> <a href="https://drive.google.com/file/d/1AV-BhVgneEUNX7cuZkwWIsngBZWVORKq/view">[Slides]</a></li>
+<li><strong>Lei Yu</strong> and Vincent Y. F. Tan, “Wyner’s common information under Rényi divergence measures” (2018). <a href="http://ieeexplore.ieee.org/document/8292937/">[Publisher]</a> <a href="https://arxiv.org/abs/1709.02168">[arXiv]</a> · See the April 2020 correction in IEEE Transactions on Information Theory, pp. 2599–2608.</li>
+<li><strong>Lei Yu</strong>, Venkat Anantharam, and Jun Chen, “Graphs of Joint Types, Noninteractive Simulation, and Stronger Hypercontractivity” (2024). <a href="https://arxiv.org/abs/2102.00668">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “Asymptotics for Strassen&#x27;s Optimal Transport Problem” (2023). <a href="https://projecteuclid.org/journals/annales-de-linstitut-henri-poincare-probabilites-et-statistiques/volume-59/issue-4/Asymptotics-for-Strassens-optimal-transport-problem/10.1214/22-AIHP1258.full">[Publisher]</a> <a href="https://arxiv.org/abs/1912.02051">[arXiv]</a></li>
+<li><strong>Lei Yu</strong> and Vincent Y. F. Tan, “Asymptotic coupling and its applications in information theory” (2019). <a href="https://ieeexplore.ieee.org/document/8416747/">[Publisher]</a> <a href="https://arxiv.org/abs/1712.06804">[arXiv]</a> <a href="https://www.ece.nus.edu.sg/stfpage/vtan/Coupling_IMS_APRM.pdf">[Slides]</a></li>
+<li><strong>Lei Yu</strong>, “Deterministic Coupling Depends on Dimension” (2019). <a href="https://drive.google.com/open?id=1G9h2xcQnCsVYWsZjOFoYeij5Yg2Wrpji">[PDF]</a></li>
+<li><strong>Lei Yu</strong>, “Universal simulation of random variables” (2018). <a href="https://arxiv.org/abs/1808.01750">[arXiv]</a> <a href="https://drive.google.com/file/d/1eld7Ug0ZrMiDGOko04n3rhsHWluPrAQj/view?usp=sharing">[Slides]</a></li>
+<li><strong>Lei Yu</strong>, “On conditional correlations” (2018). <a href="https://arxiv.org/abs/1811.03918">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, Houqiang Li, and Chang Wen Chen, “Generalized common informations: Measuring commonness by the conditional maximal correction” (2016). <a href="https://arxiv.org/abs/1610.09289">[arXiv]</a> <a href="https://drive.google.com/open?id=0BzhorGRInFD-LVV5d2trY1FTd0k">[PDF]</a></li>
+</ul></details>
+</section>
+<section id="networks"><h2>Network information theory and secrecy</h2>
+<p class="question">When two receivers need different descriptions of a source, what should the sender tell both of them?</p><p>The Gray–Wyner network separates shared and private messages. I study its rate regions for binary and Gaussian sources and its second-order behavior at finite blocklengths. Related problems ask what a broadcast channel can deliver, what an eavesdropper can learn, and how communication can coexist with sensing.</p>
+<figure>
+<svg role="img" aria-label="Gray–Wyner network with a common message and two private messages" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow300" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#183655" d="M0 0L8 4L0 8Z"/></marker></defs><rect x="20.5" y="128" width="93" height="44" fill="#183655" rx="6"/><text x="67" y="157" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">(X, Y)</text><path d="M113 150H152V50H202" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow300)"/><rect x="204.5" y="28" width="83" height="44" fill="#24619c" rx="6"/><text x="246" y="57" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">M₁</text><path d="M113 150H152V150H202" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow300)"/><rect x="204.5" y="128" width="83" height="44" fill="#007f79" rx="6"/><text x="246" y="157" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">M₀</text><path d="M113 150H152V250H202" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow300)"/><rect x="204.5" y="228" width="83" height="44" fill="#24619c" rx="6"/><text x="246" y="257" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">M₂</text><path d="M288 50L398 78" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow300)"/><path d="M288 150L398 102" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow300)"/><rect x="402.5" y="68" width="73" height="44" fill="#183655" rx="6"/><text x="439" y="97" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">X̂</text><path d="M288 250L398 222" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow300)"/><path d="M288 150L398 198" stroke="#183655" stroke-width="2" fill="none" marker-end="url(#arrow300)"/><rect x="402.5" y="188" width="73" height="44" fill="#183655" rx="6"/><text x="439" y="217" text-anchor="middle" fill="white" font-size="21" font-family="Georgia,serif" font-style="italic">Ŷ</text><text x="246" y="195" text-anchor="middle" fill="#007f79" font-size="16" font-family="Arial,sans-serif" font-style="normal">common</text></svg>
+<figcaption><strong>The Gray–Wyner network.</strong> Both decoders receive the common message <i>M</i>₀. Each also receives a private message, <i>M</i>₁ or <i>M</i>₂, to reconstruct its own source.</figcaption></figure>
+<h3>Selected papers</h3>
+<ul><li>Lin Zhou and <strong>Lei Yu</strong>, “Exact Second-Order Asymptotics for the Gaussian Gray–Wyner Problem” (2026). <a href="https://arxiv.org/abs/2610.38306">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, “Gray–Wyner and Mutual Information Regions for Doubly Symmetric Binary Sources and Gaussian Sources” (2023). <a href="https://ieeexplore.ieee.org/document/10177210">[Publisher]</a> <a href="https://arxiv.org/abs/2212.14696">[arXiv]</a></li>
+</ul>
+<details><summary>12 more works on this topic</summary><ul><li>Dongsheng Peng, <strong>Lei Yu</strong>, Ping Chen, Jun Chen, “On the Fundamental Limits of Bistatic ISAC Over Vector Channels” (2026). <a href="https://arxiv.org/abs/2610.36351">[arXiv]</a></li>
+<li>Shi-Bing Li, Ke Li, and <strong>Lei Yu</strong>, “Two-Parameter Rényi Information Quantities with Applications to Privacy Amplification and Soft Covering” (2026). <a href="https://arxiv.org/abs/2511.02297">[arXiv]</a></li>
+<li>Shi-Bing Li, Ke Li, and <strong>Lei Yu</strong>, “Large Deviation Analysis for the Reverse Shannon Theorem” (2026). <a href="https://arxiv.org/abs/2410.07984">[arXiv]</a></li>
+<li>Jun Chen, <strong>Lei Yu</strong>, Yonglong Li, Wuxian Shi, Yiqun Ge, and Wen Tong, “On the Fundamental Limits of Integrated Sensing and Communications Under Logarithmic Loss” (2025). <a href="https://arxiv.org/abs/2502.08502">[arXiv]</a></li>
+<li>M. Baig, <strong>Lei Yu</strong>, Z. Xiong, A. Host-Madsen, H. Li, and W. Li, “On the Energy-Delay Tradeoff in Streaming Data: Finite Blocklength Analysis” (2020). <i>IEEE Transactions on Information Theory, Vol. 66, No. 3, Pages 1861 - 1881, Mar 2020.</i></li>
+<li><strong>Lei Yu</strong> and Vincent Y. F. Tan, “Rényi resolvability and its applications to the wiretap channel” (2019). <a href="https://ieeexplore.ieee.org/document/8565916">[Publisher]</a> <a href="https://arxiv.org/abs/1707.00810">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, Houqiang Li, and Weiping Li, “Distortion bounds for source broadcast problems” (2018). <a href="https://ieeexplore.ieee.org/document/8408829/">[Publisher]</a> <a href="https://arxiv.org/abs/1601.05661">[arXiv]</a></li>
+<li>Lin Zhou, Vincent Y. F. Tan, <strong>Lei Yu</strong> and Mehul Motani, “Exponential strong converse for content identification with lossy recovery” (2018). <a href="https://ieeexplore.ieee.org/document/8370709/">[Publisher]</a> <a href="https://arxiv.org/abs/1702.06649">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, Houqiang Li, and Weiping Li, “Joint source-channel secrecy using uncoded schemes: Towards secure source broadcast” (2017). <a href="http://ieeexplore.ieee.org/document/8046089/">[Publisher]</a> <a href="https://arxiv.org/abs/1607.07040">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, Houqiang Li, and Weiping Li, “Source-channel secrecy for Shannon cipher system” (2017). <a href="http://ieeexplore.ieee.org/document/7855830/">[Publisher]</a> <a href="http://arxiv.org/abs/1601.04396">[arXiv]</a> <a href="https://drive.google.com/open?id=1mQkSVdTDbAuhgcoxcV5rQZ1oOhQDa9ZC">[Slides]</a></li>
+<li><strong>Lei Yu</strong>, Houqiang Li, and Weiping Li, “Comments on &#x27;Approximate characterizations for the Gaussian source broadcast distortion region&#x27;” (2016). <a href="http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=7542142&amp;newsearch=true&amp;queryText=Comments%20on%20&#x27;Approximate%20characterizations%20for%20the%20Gaussian%20source%20broadcast%20distortion%20region&#x27;">[Publisher]</a> <a href="https://arxiv.org/abs/1607.08292">[arXiv]</a></li>
+<li><strong>Lei Yu</strong>, Houqiang Li, and Chang Wen Chen, “Distortion bounds for transmitting correlated sources with common part over MAC” (2016). <a href="https://arxiv.org/abs/1607.01345">[arXiv]</a></li>
+</ul></details>
+</section>
+<section id="perception"><h2>Rate, distortion, and perception</h2>
+<p class="question">Can a reconstruction be close to the original sample and also have the right distribution?</p><p>Classical rate–distortion theory measures the cost of reproducing individual samples. A perception constraint also asks how closely the output distribution matches the source distribution. I study this tradeoff using optimal transport, with applications to generative communication and image and video transmission.</p>
+<figure>
+<svg role="img" aria-label="Compression of a standard Gaussian source under quadratic distortion" viewBox="0 0 500 304" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow304" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path fill="#183655" d="M0 0L8 4L0 8Z"/></marker></defs><path d="M55 249L460 249" stroke="#b4c5d0" stroke-width="1" fill="none" /><text x="42" y="254" text-anchor="end" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">0.0</text><text x="55" y="273" text-anchor="middle" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">0</text><path d="M55 179L460 179" stroke="#b4c5d0" stroke-width="1" fill="none" /><text x="42" y="184" text-anchor="end" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">0.5</text><text x="190" y="273" text-anchor="middle" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">⅓</text><path d="M55 109L460 109" stroke="#b4c5d0" stroke-width="1" fill="none" /><text x="42" y="114" text-anchor="end" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">1.0</text><text x="325" y="273" text-anchor="middle" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">⅔</text><path d="M55 39L460 39" stroke="#b4c5d0" stroke-width="1" fill="none" /><text x="42" y="44" text-anchor="end" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">1.5</text><text x="460" y="273" text-anchor="middle" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">1</text><text x="55" y="24" text-anchor="start" fill="#183655" font-size="17" font-family="Arial,sans-serif" font-style="normal">Rate (bits per sample)</text><text x="460" y="295" text-anchor="end" fill="#183655" font-size="16" font-family="Arial,sans-serif" font-style="normal">Mean squared error</text><path d="M105.62 39.00L106.64 41.00L107.65 42.96L108.66 44.88L109.68 46.77L110.69 48.63L111.70 50.44L112.71 52.23L113.72 53.99L114.74 55.72L115.75 57.41L116.76 59.08L117.78 60.72L118.79 62.34L119.80 63.93L120.81 65.50L121.83 67.04L122.84 68.56L123.85 70.05L124.86 71.53L125.88 72.98L126.89 74.41L127.90 75.82L128.91 77.22L129.93 78.59L130.94 79.95L131.95 81.28L132.96 82.61L133.98 83.91L134.99 85.19L136.00 86.47L137.01 87.72L138.02 88.96L139.04 90.18L140.05 91.39L141.06 92.59L142.07 93.77L143.09 94.94L144.10 96.09L145.11 97.23L146.12 98.36L147.14 99.48L148.15 100.58L149.16 101.67L150.18 102.75L151.19 103.82L152.20 104.88L153.21 105.92L154.22 106.96L155.24 107.99L156.25 109.00L157.26 110.00L158.28 111.00L159.29 111.99L160.30 112.96L161.31 113.93L162.32 114.88L163.34 115.83L164.35 116.77L165.36 117.70L166.38 118.63L167.39 119.54L168.40 120.44L169.41 121.34L170.43 122.23L171.44 123.11L172.45 123.99L173.46 124.86L174.47 125.72L175.49 126.57L176.50 127.41L177.51 128.25L178.52 129.08L179.54 129.91L180.55 130.72L181.56 131.53L182.57 132.34L183.59 133.14L184.60 133.93L185.61 134.72L186.62 135.50L187.64 136.27L188.65 137.04L189.66 137.80L190.68 138.56L191.69 139.31L192.70 140.05L193.71 140.79L194.72 141.53L195.74 142.26L196.75 142.98L197.76 143.70L198.78 144.41L199.79 145.12L200.80 145.82L201.81 146.52L202.82 147.22L203.84 147.91L204.85 148.59L205.86 149.27L206.88 149.95L207.89 150.62L208.90 151.28L209.91 151.95L210.93 152.61L211.94 153.26L212.95 153.91L213.96 154.55L214.97 155.19L215.99 155.83L217.00 156.47L218.01 157.09L219.03 157.72L220.04 158.34L221.05 158.96L222.06 159.57L223.07 160.18L224.09 160.79L225.10 161.39L226.11 161.99L227.12 162.59L228.14 163.18L229.15 163.77L230.16 164.35L231.18 164.94L232.19 165.51L233.20 166.09L234.21 166.66L235.22 167.23L236.24 167.80L237.25 168.36L238.26 168.92L239.28 169.48L240.29 170.03L241.30 170.58L242.31 171.13L243.33 171.67L244.34 172.21L245.35 172.75L246.36 173.29L247.38 173.82L248.39 174.35L249.40 174.88L250.41 175.40L251.42 175.92L252.44 176.44L253.45 176.96L254.46 177.47L255.47 177.99L256.49 178.49L257.50 179.00L258.51 179.50L259.52 180.00L260.54 180.50L261.55 181.00L262.56 181.49L263.58 181.99L264.59 182.47L265.60 182.96L266.61 183.45L267.62 183.93L268.64 184.41L269.65 184.88L270.66 185.36L271.68 185.83L272.69 186.30L273.70 186.77L274.71 187.24L275.73 187.70L276.74 188.17L277.75 188.63L278.76 189.08L279.77 189.54L280.79 189.99L281.80 190.44L282.81 190.89L283.82 191.34L284.84 191.79L285.85 192.23L286.86 192.67L287.88 193.11L288.89 193.55L289.90 193.99L290.91 194.42L291.92 194.86L292.94 195.29L293.95 195.72L294.96 196.14L295.98 196.57L296.99 196.99L298.00 197.41L299.01 197.83L300.02 198.25L301.04 198.67L302.05 199.08L303.06 199.49L304.07 199.91L305.09 200.32L306.10 200.72L307.11 201.13L308.12 201.53L309.14 201.94L310.15 202.34L311.16 202.74L312.18 203.14L313.19 203.53L314.20 203.93L315.21 204.32L316.23 204.72L317.24 205.11L318.25 205.50L319.26 205.88L320.28 206.27L321.29 206.65L322.30 207.04L323.31 207.42L324.32 207.80L325.34 208.18L326.35 208.56L327.36 208.93L328.38 209.31L329.39 209.68L330.40 210.05L331.41 210.42L332.43 210.79L333.44 211.16L334.45 211.53L335.46 211.89L336.47 212.26L337.49 212.62L338.50 212.98L339.51 213.34L340.52 213.70L341.54 214.06L342.55 214.41L343.56 214.77L344.57 215.12L345.59 215.47L346.60 215.82L347.61 216.17L348.62 216.52L349.64 216.87L350.65 217.22L351.66 217.56L352.68 217.91L353.69 218.25L354.70 218.59L355.71 218.93L356.73 219.27L357.74 219.61L358.75 219.95L359.76 220.28L360.77 220.62L361.79 220.95L362.80 221.28L363.81 221.62L364.82 221.95L365.84 222.28L366.85 222.61L367.86 222.93L368.88 223.26L369.89 223.58L370.90 223.91L371.91 224.23L372.93 224.55L373.94 224.87L374.95 225.19L375.96 225.51L376.98 225.83L377.99 226.15L379.00 226.47L380.01 226.78L381.03 227.09L382.04 227.41L383.05 227.72L384.06 228.03L385.07 228.34L386.09 228.65L387.10 228.96L388.11 229.27L389.12 229.57L390.14 229.88L391.15 230.18L392.16 230.49L393.18 230.79L394.19 231.09L395.20 231.39L396.21 231.69L397.22 231.99L398.24 232.29L399.25 232.59L400.26 232.88L401.27 233.18L402.29 233.47L403.30 233.77L404.31 234.06L405.32 234.35L406.34 234.65L407.35 234.94L408.36 235.23L409.38 235.51L410.39 235.80L411.40 236.09L412.41 236.38L413.43 236.66L414.44 236.95L415.45 237.23L416.46 237.51L417.48 237.80L418.49 238.08L419.50 238.36L420.51 238.64L421.53 238.92L422.54 239.20L423.55 239.48L424.56 239.75L425.57 240.03L426.59 240.30L427.60 240.58L428.61 240.85L429.62 241.13L430.64 241.40L431.65 241.67L432.66 241.94L433.68 242.21L434.69 242.48L435.70 242.75L436.71 243.02L437.72 243.29L438.74 243.55L439.75 243.82L440.76 244.09L441.77 244.35L442.79 244.61L443.80 244.88L444.81 245.14L445.82 245.40L446.84 245.66L447.85 245.92L448.86 246.18L449.88 246.44L450.89 246.70L451.90 246.96L452.91 247.22L453.93 247.47L454.94 247.73L455.95 247.99L456.96 248.24L457.98 248.49L458.99 248.75L460.00 249.00" stroke="#24619c" stroke-width="3.6" fill="none" stroke-linejoin="round"/><path d="M156.25 249V109.0" stroke="#007f79" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/><circle cx="156.25" cy="109.0" r="6" fill="#007f79" stroke="white" stroke-width="1.6"/><text x="169.25" y="102.0" text-anchor="start" fill="#007f79" font-size="17" font-family="Arial,sans-serif" font-style="normal">(0.25, 1)</text><path d="M257.5 249V179.0" stroke="#007f79" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/><circle cx="257.5" cy="179.0" r="6" fill="#007f79" stroke="white" stroke-width="1.6"/><text x="270.5" y="172.0" text-anchor="start" fill="#007f79" font-size="17" font-family="Arial,sans-serif" font-style="normal">(0.5, 0.5)</text></svg>
+<figcaption><strong>The Gaussian benchmark.</strong> Without a perception constraint, a standard Gaussian source requires ½ log₂(1/<i>D</i>) bits per sample for mean squared error 0 &lt; <i>D</i> ≤ 1. Each halving of the distortion costs another half bit.</figcaption></figure>
+<h3>Selected papers</h3>
+<ul><li>Xiqiang Qu, Jun Chen, <strong>Lei Yu</strong>, Xiangyu Xu, “Rate-Distortion-Perception Theory for the Quadratic Wasserstein Space” (2025). <a href="https://arxiv.org/abs/2504.17236">[arXiv]</a></li>
+<li>Li Xie, Liangyan Li, Jun Chen, <strong>Lei Yu</strong>, and Zhongshan Zhang, “Gaussian Rate-Distortion-Perception Coding and Entropy-Constrained Scalar Quantization” (2026). <a href="https://arxiv.org/abs/2409.02388">[arXiv]</a></li>
+</ul>
+<details><summary>6 more works on this topic</summary><ul><li>Xiqiang Qu, Ruibin Li, Jun Chen, <strong>Lei Yu</strong>, and Xinbing Wang, “Channel-Aware Optimal Transport: A Theoretical Framework for Generative Communication” (2026). <a href="https://arxiv.org/pdf/2412.19025">[arXiv]</a></li>
+<li>Li Xie, Liangyan Li, Jun Chen, <strong>Lei Yu</strong>, and Zhongshan Zhang, “A Constrained Talagrand Transportation Inequality with Applications to Rate-Distortion-Perception Theory” (2025). <i>Entropy. 2025; 27(4):441.</i></li>
+<li>Jun Chen, <strong>Lei Yu</strong>, Jia Wang, Wuxian Shi, Yiqun Ge, Wen Tong, “On the Rate-Distortion-Perception Function” (2022). <i>IEEE Journal on Selected Areas in Information Theory, vol. 3, no. 4, pp. 664-673, Dec. 2022.</i></li>
+<li>Jian Shen, <strong>Lei Yu</strong>, Li Li, and Houqiang Li, “Foveation based wireless soft image delivery” (2018). <i>IEEE Trans. Multimedia, vol. 20, no. 10, pp. 2788 - 2800, May 2018.</i></li>
+<li><strong>Lei Yu</strong>, Houqiang Li, and Weiping Li, “Wireless cooperative video coding using a hybrid digital-analog scheme” (2015). <a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=6877695&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fiel7%2F76%2F4358651%2F06877695.pdf%3Farnumber%3D6877695">[Publisher]</a> <a href="https://drive.google.com/open?id=0BzhorGRInFD-Tll4NEFBclNkaEk">[PDF]</a></li>
+<li><strong>Lei Yu</strong>, Houqiang Li, and Weiping Li, “Wireless scalable video coding using a hybrid digital-analog scheme” (2014). <a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=6562757&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fiel7%2F76%2F4358651%2F06562757.pdf%3Farnumber%3D6562757">[Publisher]</a> <a href="https://drive.google.com/open?id=0BzhorGRInFD-Z3BKbnBUckVSVFE">[PDF]</a> <a href="https://drive.google.com/open?id=0BzhorGRInFD-MGpQQy1ObUhPYW8">[Matlab-code]</a></li>
+</ul></details>
+</section><section id="books"><h2>Monographs</h2>
+<ul><li><strong>Lei Yu</strong> · Preprint, “The Entropy Method” (2023). <a href="https://www.researchgate.net/publication/372389516_The_Entropy_Method">[ResearchGate]</a></li>
+<li><strong>Lei Yu</strong> and Vincent Y. F. Tan · Foundations and Trends in Communications and Information Theory, “Common Information, Noise Stability, and Their Extensions” (2022). <a href="https://www.nowpublishers.com/article/Details/CIT-122">[Publisher]</a> <a href="https://arxiv.org/abs/2211.01788">[arXiv]</a></li></ul></section>
+<div id="footer"><a href="publications.html">Full publication list</a> &nbsp; | &nbsp; <a href="#top">Back to top</a></div>
+</main>
+</td></tr></table>
+</body></html>
